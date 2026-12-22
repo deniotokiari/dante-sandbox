@@ -8,7 +8,7 @@ skipped: []
 pr:
 qa_round: 0
 review_round: 0
-last_handled_at: 2026-12-22T22:50:44Z 7970756042
+last_handled_at: 2026-12-22T22:56:04Z 7970903930
 parent:
 runs: [2026-12-22 plan]
 ---
@@ -21,4 +21,7 @@ runs: [2026-12-22 plan]
 | Q-2 | po | human | If <file> already exists: (a) refuse with an error and exit non-zero, file untouched, (b) overwrite silently, or (c) refuse unless a `--force` flag is given? default: c | a (refuse; error, exit non-zero, file untouched) | answered |
 
 ## Deviations
+
+- approve 7970901544 cancelled by later feedback
+- plan feedback: Also print the count of exported items. (already covered by AC-1, AC-3, AC-12: stdout `exported N items to <path>`; no role re-run needed)
 
