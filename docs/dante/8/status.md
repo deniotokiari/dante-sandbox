@@ -5,7 +5,7 @@ reason: new command with several outcomes (format, existing-file behavior); issu
 stage: building
 roles_done: [po, ba, uiux, sa]
 skipped: []
-pr:
+pr: 9
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-22T22:58:38Z 7970975511
