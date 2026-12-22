@@ -14,8 +14,8 @@ Users can add and list to-do items, but cannot get them out of `todo.json` into 
 
 ## Goals
 
-- G-1: Users can export all to-do items to a named file · success signal: after `python3 todo.py export out.<ext>`, the file exists and contains every item's text and done state.
-- G-2: Existing-file behavior is defined and predictable · success signal: running export onto an existing path behaves as the chosen policy (see Q-2) and an observable exit code or message tells the user what happened.
+- G-1: Users can export all to-do items to a named file as plain text · success signal: after `python3 todo.py export out.txt`, the file exists with one line per item in the form `[x] text` (done) or `[ ] text` (not done).
+- G-2: Existing files are never overwritten · success signal: running export onto an existing path prints an error to stderr, exits non-zero, and the file's contents are unchanged.
 
 ## Users
 
@@ -24,26 +24,30 @@ People using the `todo.py` CLI from a shell.
 ## In scope
 
 - New `export <file>` subcommand in `todo.py`, with usage error (stderr, exit 2) when the argument is missing.
-- Writing all items (text and done) in the chosen format.
-- Defined behavior when the file already exists.
+- Writing all items as plain text, one line per item, `[x] text` for done and `[ ] text` for not done (Q-1: b).
+- If the target file exists: refuse with an error, exit non-zero, leave the file untouched (Q-2: a).
 
 ## Out of scope
 
 - Import of exported files.
 - Filtering or selecting items to export.
-- Multiple formats in one command (format flags), unless chosen in Q-1.
+- Other formats (JSON, CSV) and format flags.
+- Overwriting an existing file, including a `--force` flag.
 - Changes to `add`, `list` or the `todo.json` storage format.
 
 ## Assumptions
 
 - The export reflects the items currently in `todo.json` in the cwd.
-- An empty list exports successfully as an empty file or empty collection in the chosen format.
+- An empty list exports successfully as an empty file (exit 0).
+- The unmarked box for not-done items is `[ ]` (space), the natural counterpart of `[x]`.
 - Success exits 0; failures (e.g. unwritable path) exit non-zero with a message on stderr.
 
 ## Open questions
 
-- Q-1: Which file format? Options: (a) JSON, same shape as `todo.json`; (b) plain text, one line per item such as `[x] text`; (c) CSV with `text,done` — default: (a) JSON.
-- Q-2: If the target file already exists? Options: (a) refuse with an error and exit non-zero, leaving the file untouched; (b) overwrite silently; (c) overwrite only with a `--force` flag, otherwise refuse — default: (c).
+None open.
+
+- Q-1 (resolved): plain text, one line per item such as `[x] text`.
+- Q-2 (resolved): refuse with an error and exit non-zero if the file exists; file untouched.
 
 ## MoSCoW
 
