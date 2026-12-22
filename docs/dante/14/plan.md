@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Reject empty or whitespace-only text in `add` | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with new tests for `add ""` and `add "   "` (stderr, exit 1, list unchanged)
+- [x] T-1 Reject empty or whitespace-only text in `add` | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with new tests for `add ""` and `add "   "` (stderr, exit 1, list unchanged)
 
 ## Redactions and hidden text
 
