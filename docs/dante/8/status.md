@@ -8,7 +8,7 @@ skipped: []
 pr:
 qa_round: 0
 review_round: 0
-last_handled_at:
+last_handled_at: 2026-12-22T22:49:05Z 7970708973
 parent:
 runs: [2026-12-22 plan]
 ---
@@ -17,7 +17,7 @@ runs: [2026-12-22 plan]
 
 | Q-n | from | to | question | answer | status |
 |---|---|---|---|---|---|
-| Q-1 | po | human | Which export file format: (a) JSON in the same shape as todo.json, (b) plain text, one line per item such as `[x] text`, or (c) CSV with columns text,done? default: a (JSON) | | open |
+| Q-1 | po | human | Which export file format: (a) JSON in the same shape as todo.json, (b) plain text, one line per item such as `[x] text`, or (c) CSV with columns text,done? default: a (JSON) | b (plain text) | answered |
 | Q-2 | po | human | If <file> already exists: (a) refuse with an error and exit non-zero, file untouched, (b) overwrite silently, or (c) refuse unless a `--force` flag is given? default: c | | open |
 
 ## Deviations
