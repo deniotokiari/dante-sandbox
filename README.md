@@ -6,6 +6,7 @@ A tiny to-do list on the command line. Standard library only.
 
 - `python3 todo.py add <text>`: add an item.
 - `python3 todo.py list`: show all items, e.g. `1. [ ] buy milk`.
+- `python3 todo.py export <file>`: write all items to `<file>`, one per line as `[ ] buy milk` or `[x] call mum` (no index). It never overwrites: it fails if `<file>` already exists.
 
 ## Tests
 
