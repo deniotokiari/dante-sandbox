@@ -1,0 +1,28 @@
+# Throwaway spike caller for dante step 3(b). Removed after the spike.
+name: spike
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [pr, wf, long, nocred]
+        required: true
+      issue:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  spike:
+    uses: deniotokiari/dante-ai/.github/workflows/spike-called.yml@84f8765a48ac9e474abefe6c09122688f45b463e
+    with:
+      mode: ${{ inputs.mode }}
+      issue: ${{ inputs.issue }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
