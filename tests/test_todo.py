@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 import todo
 
@@ -66,6 +67,46 @@ class TodoTest(unittest.TestCase):
             self.assertIn("export <file>", err)
         self.assertFalse(os.path.exists("a.txt"))
         self.assertFalse(os.path.exists("b.txt"))
+
+    def test_export_existing_file_untouched(self):
+        self.write_items([{"text": "a", "done": False}])
+        with open("out.txt", "w") as f:
+            f.write("keep me")
+        code, out, err = self.run_main("export", "out.txt")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(out, "")
+        self.assertIn("out.txt", err)
+        with open("out.txt") as f:
+            self.assertEqual(f.read(), "keep me")
+
+    def test_export_existing_directory_refused(self):
+        os.mkdir("outdir")
+        code, out, err = self.run_main("export", "outdir")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(out, "")
+        self.assertTrue(err.startswith("error:"))
+        self.assertEqual(os.listdir("outdir"), [])
+
+    def test_export_missing_parent_directory(self):
+        code, out, err = self.run_main("export", "missing/out.txt")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(out, "")
+        self.assertTrue(err.startswith("error:"))
+        self.assertNotIn("Traceback", err)
+        self.assertFalse(os.path.exists("missing"))
+
+    def test_export_opens_with_exclusive_mode(self):
+        real_open = open
+        modes = []
+
+        def spy(path, mode="r", *args, **kwargs):
+            if path == "out.txt":
+                modes.append(mode)
+            return real_open(path, mode, *args, **kwargs)
+
+        with mock.patch("builtins.open", spy):
+            self.run_main("export", "out.txt")
+        self.assertEqual(modes, ["x"])
 
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
