@@ -2,7 +2,7 @@
 dante_version: 0.1.0
 pipeline: feature
 reason: new command with several outcomes (format, existing-file behavior); issue asks for questions before planning
-stage: planning
+stage: awaiting-approval
 roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
