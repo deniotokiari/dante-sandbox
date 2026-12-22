@@ -2,15 +2,15 @@
 dante_version: 0.1.0
 pipeline: feature
 reason: new command with several outcomes (format, existing-file behavior); issue asks for questions before planning
-stage: awaiting-approval
+stage: building
 roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
 qa_round: 0
 review_round: 0
-last_handled_at: 2026-12-22T22:56:04Z 7970903930
+last_handled_at: 2026-12-22T22:58:38Z 7970975511
 parent:
-runs: [2026-12-22 plan]
+runs: [2026-12-22 plan, 2026-12-22 build]
 ---
 
 ## Questions
