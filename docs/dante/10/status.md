@@ -2,7 +2,7 @@
 dante_version: 0.1.0
 pipeline: quick-fix
 reason: single formatting check on one command; 1 AC, 1 task, no new dependency
-stage: building
+stage: in-review
 roles_done: [dev, qa, reviewer]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr: 11
