@@ -27,7 +27,7 @@
 
 ## Tasks
 
-- [ ] T-1 Verify numbering and add a two-item regression test | owner: dev | files: tests/test_todo.py, todo.py (only if it differs) | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with a test asserting `1. [ ] buy milk\n2. [ ] walk dog`
+- [x] T-1 Verify numbering and add a two-item regression test | owner: dev | files: tests/test_todo.py, todo.py (only if it differs) | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with a test asserting `1. [ ] buy milk\n2. [ ] walk dog`
 
 ## Redactions and hidden text
 

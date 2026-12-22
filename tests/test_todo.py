@@ -18,6 +18,11 @@ class TodoTest(unittest.TestCase):
         todo.add("buy milk")
         self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk")
 
+    def test_two_items_numbered(self):
+        todo.add("buy milk")
+        todo.add("walk dog")
+        self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk\n2. [ ] walk dog")
+
     def test_empty_list(self):
         self.assertEqual(todo.render([]), "no items")
 
