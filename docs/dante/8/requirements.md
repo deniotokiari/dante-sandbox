@@ -6,7 +6,7 @@
 
 1. User runs `python3 todo.py export out.txt` in a directory with `todo.json`.
 2. `out.txt` does not exist; the CLI loads the items and writes one line per item: `[x] text` if done, `[ ] text` if not, in stored order.
-3. CLI exits 0.
+3. CLI prints `exported N items to <path>` on stdout (`exported 1 item to <path>` for one item) and exits 0.
 
 ### Alternative
 
@@ -31,9 +31,9 @@
 
 ## Acceptance criteria
 
-- AC-1 (G-1): Given `todo.json` holds `{"text": "buy milk", "done": false}` and `{"text": "call mum", "done": true}` and `out.txt` does not exist, when the user runs `python3 todo.py export out.txt`, then `out.txt` contains exactly the lines `[ ] buy milk` and `[x] call mum` in that order, and the exit code is 0.
+- AC-1 (G-1): Given `todo.json` holds `{"text": "buy milk", "done": false}` and `{"text": "call mum", "done": true}` and `out.txt` does not exist, when the user runs `python3 todo.py export out.txt`, then `out.txt` contains exactly the lines `[ ] buy milk` and `[x] call mum` in that order, stdout is exactly `exported 2 items to out.txt`, and the exit code is 0.
 - AC-2 (G-1): Given a successful export, when the file is read, then lines carry no index prefix (not `1. [ ] buy milk`) and each line ends with a newline.
-- AC-3 (G-1): Given `todo.json` holds `[]` or does not exist, when the user runs `python3 todo.py export out.txt`, then `out.txt` is created with zero bytes and the exit code is 0.
+- AC-3 (G-1): Given `todo.json` holds `[]` or does not exist, when the user runs `python3 todo.py export out.txt`, then `out.txt` is created with zero bytes, stdout is exactly `exported 0 items to out.txt`, and the exit code is 0.
 - AC-4 (G-2): Given `out.txt` exists containing `keep me`, when the user runs `python3 todo.py export out.txt`, then stderr has an error message naming `out.txt`, the exit code is non-zero, and `out.txt` still contains exactly `keep me`.
 - AC-5 (G-2): Given the target path is an existing directory `outdir`, when the user runs `python3 todo.py export outdir`, then stderr has an error message, the exit code is non-zero, and the directory is unchanged.
 - AC-6 (G-1): Given no file argument, when the user runs `python3 todo.py export`, then a usage message is printed to stderr, nothing is written to stdout, and the exit code is 2.
@@ -42,6 +42,8 @@
 - AC-9 (G-1): Given `todo.json` holds `[{"text": "a", "done": false}]`, when the user runs `python3 todo.py export out.txt`, then `todo.json` is byte-identical before and after.
 - AC-10 (G-1): Given the existing commands, when the user runs `python3 todo.py add x` then `python3 todo.py list`, then output and exit codes are unchanged from before this change (regression); the usage text on unknown commands still exits 2 on stderr.
 - AC-11 (G-1): Given `python3 todo.py export a.txt b.txt` (two arguments), when run, then a usage message is printed to stderr, the exit code is 2, and neither file is created.
+- AC-12 (G-1): Given `todo.json` holds exactly one item and `out.txt` does not exist, when the user runs `python3 todo.py export out.txt`, then stdout is exactly `exported 1 item to out.txt` (singular), and the exit code is 0.
+- AC-13 (G-2): Given any failed export (target exists, unwritable, or usage error), when the command runs, then nothing is written to stdout and no `exported` line appears.
 
 ## Impact
 
@@ -53,6 +55,7 @@ Affected: `main(argv)` in `todo.py` gains a branch, and the usage string should 
 
 ## Assumptions
 
+- Success prints a confirmation line on stdout, lowercase, no trailing period, matching the style of `added ...` (answer to uiux).
 - Items are written in stored order, each line newline-terminated.
 - Extra arguments to `export` are a usage error (exit 2).
 - Item text is written verbatim; newlines inside text are not escaped.
