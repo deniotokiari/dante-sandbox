@@ -1,0 +1,8 @@
+# SPIKE SP-3: proves `uses: ./.github/actions/dante-setup` in dante-ai's called workflow resolves to this repo.
+name: dante-setup (spike)
+description: spike marker
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "SP-3 composite from dante-sandbox ran"
