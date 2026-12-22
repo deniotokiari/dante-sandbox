@@ -31,7 +31,7 @@ jobs:
         (github.event_name == 'pull_request_review' &&
          startsWith(github.event.pull_request.head.ref, 'dante/') &&
          github.event.pull_request.head.repo.full_name == github.repository))
-    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@565fc93d1d7b4deb24c83fe3ecd559efbf694623 # step3b-dev
+    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@ffe267ed67d0ed575d0a0896a18c5e2a24196845 # step3b-dev
     with:
       caller_version: 1
     secrets:
