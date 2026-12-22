@@ -17,7 +17,7 @@ permissions:
 jobs:
   call:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.comment.body, '/dante spike')
-    uses: deniotokiari/dante-ai/.github/workflows/spike-called.yml@e4edd2c9aab7ed6c3169d5765c17eceb9508ca09
+    uses: deniotokiari/dante-ai/.github/workflows/spike-called.yml@0199be63516ee5d0fb8ca93ccc622731d2b23616
     with:
       mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'cheap' }}
       issue: ${{ github.event_name == 'workflow_dispatch' && inputs.issue || format('{0}', github.event.issue.number) }}
