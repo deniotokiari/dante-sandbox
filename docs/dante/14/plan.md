@@ -10,7 +10,7 @@
 
 ## Acceptance criteria
 
-- AC-1 (G-1): Given a list holding one item `buy milk`, when `python3 todo.py add "   "` (or `add ""`) runs, then stderr is `error: empty item`, the exit code is 1, and the list still holds only `buy milk`.
+- AC-1 (G-1): Given a list holding one item `buy milk`, when `python3 todo.py add "   "` (or `add ""`) runs, then stderr is `error: item text is empty`, the exit code is 1, and the list still holds only `buy milk`.
 
 ## Must / deferred
 

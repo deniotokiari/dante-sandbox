@@ -8,7 +8,7 @@ Head: 721d79346a7d6e17c3b2f4acb7a84121d098feaa
 ## Results
 - `python3 -m unittest`: Ran 13 tests, OK.
 - `python3 -m unittest discover -s tests -t .` (CI): Ran 13 tests, OK.
-- Manual in temp cwd: add "buy milk"; add "   " -> stderr `error: empty item`, rc=1; add "" -> same, rc=1; list shows only `1. [ ] buy milk`. AC-1 passes (agent-executed).
+- Manual in temp cwd: add "buy milk"; add "   " -> stderr `error: item text is empty`, rc=1; add "" -> same, rc=1; list shows only `1. [ ] buy milk`. AC-1 passes (agent-executed).
 - Lint/build: N/A.
 
 ## Diff scan
