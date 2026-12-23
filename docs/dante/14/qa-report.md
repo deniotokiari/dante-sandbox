@@ -1,29 +1,24 @@
 Verdict: PASS
 Round: 1
-Head: f4e19b227197a2f91e7060491ee3ef7747c926b8
-
-# QA report
+Head: 721d79346a7d6e17c3b2f4acb7a84121d098feaa
 
 ## Test plan
-- AC-1: DEV test `test_add_rejects_empty_text` (automated) plus CLI check (agent-executed).
+- AC-1: automated tests in tests/test_todo.py (empty, spaces, tabs) plus agent-executed manual check.
 
 ## Results
-- `python3 -m unittest`: Ran 12 tests, OK.
-- CI form `python3 -m unittest discover -s tests -t .`: 12 tests, OK.
+- `python3 -m unittest`: Ran 13 tests, OK.
+- `python3 -m unittest discover -s tests -t .` (CI): Ran 13 tests, OK.
+- Manual in temp cwd: add "buy milk"; add "   " -> stderr `error: empty item`, rc=1; add "" -> same, rc=1; list shows only `1. [ ] buy milk`. AC-1 passes (agent-executed).
 - Lint/build: N/A.
-- CLI in temp dir with `buy milk`: `add "   "`, `add ""`, `add " " " "` give rc=1, stderr `error: empty item`; `add` alone keeps usage (rc=2); `list` shows only `1. [ ] buy milk`. PASS.
 
 ## Diff scan
-No deleted, skipped or loosened tests; no lint changes. Touches todo.py, tests, README.
+No deleted, skipped or loosened tests; todo.py change is one removal of the unchecked print line, replaced by the check. No blocking findings.
 
 ## Acceptance tests added
-None.
-
-## Findings
-None.
+none (existing tests cover AC-1)
 
 ## Disputes
-None.
+none
 
-## Risk focus
-Input validation in `add` (join then strip); no-argument usage path unchanged.
+## Findings
+none
