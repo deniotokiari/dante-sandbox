@@ -115,6 +115,12 @@ class TodoTest(unittest.TestCase):
             self.assertEqual((code, out, err), (1, "", "error: empty item\n"))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] buy milk\n", ""))
 
+    def test_add_rejects_tabs_only(self):
+        for argv in (("add", "\t"), ("add", "\t\t"), ("add", "\t", "\t")):
+            code, out, err = self.run_main(*argv)
+            self.assertEqual((code, out, err), (1, "", "error: empty item\n"))
+        self.assertEqual(self.run_main("list"), (0, "no items\n", ""))
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
