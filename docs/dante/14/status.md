@@ -2,17 +2,18 @@
 dante_version: 0.1.0
 pipeline: quick-fix
 reason: one small bug fix in a single function, 1 acceptance criterion, no new dependency or data shape change
-stage: in-review
+stage: building
 roles_done: [dev, qa, reviewer]
 skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
 pr: 15
-qa_round: 1
-review_round: 1
-last_handled_at: 2026-12-23T08:52:21Z 6476075433
+qa_round: 0
+review_round: 0
+last_handled_at: 2026-12-23T08:54:03Z 7986237476
 parent:
 runs:
   - 2026-12-22 plan
   - 2026-12-22 build
+  - 2026-12-23 review round
   - 2026-12-23 review round
 ---
 
