@@ -3,10 +3,10 @@ dante_version: 0.1.0
 pipeline: quick-fix
 reason: one small bug fix in a single function, 1 acceptance criterion, no new dependency or data shape change
 stage: building
-roles_done: [dev]
+roles_done: [dev, qa]
 skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
 pr: 15
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-23T00:12:09Z 7972967387
 parent:
