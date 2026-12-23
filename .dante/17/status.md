@@ -2,7 +2,7 @@
 dante_version: 0.1.0
 pipeline: quick-fix
 reason: small output change to one command, one function, no new dependency or data shape change
-stage: building
+stage: needs-input
 roles_done: [dev, qa, reviewer]
 skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
 pr: 18
@@ -17,6 +17,7 @@ runs: [2026-12-23 plan, 2026-12-23 build, 2026-12-23 review round]
 
 | Q-n | from | to | question | answer | status |
 |---|---|---|---|---|---|
+| Q-1 | orchestrator | human | Run stopped at review-round fixes: DEV committed d14578f but returned no result block. Reply `retry`, `re-plan` or `stop`. |  | open |
 
 ## Deviations
 
