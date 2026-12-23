@@ -10,8 +10,8 @@
 
 ## Acceptance criteria
 
-- AC-1 (G-1): Given a list with 2 items `buy milk` and `call mum`, when `python3 todo.py list` runs, then it prints `1. [ ] buy milk`, `2. [ ] call mum`, then `2 items`.
-- AC-2 (G-1): Given a list with 1 item `buy milk`, when `python3 todo.py list` runs, then it prints `1. [ ] buy milk` then `1 item`.
+- AC-1 (G-1): Given a list with 2 items `buy milk` and `call mum`, when `python3 todo.py list` runs, then it prints `1. [ ] buy milk`, `2. [ ] call mum`, then `total: 2`.
+- AC-2 (G-1): Given a list with 1 item `buy milk`, when `python3 todo.py list` runs, then it prints `1. [ ] buy milk` then `total: 1`.
 - AC-3 (G-1): Given an empty list, when `python3 todo.py list` runs, then it prints only `no items`.
 
 ## Must / deferred

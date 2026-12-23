@@ -25,8 +25,7 @@ def render(items: list) -> str:
     if not items:
         return "no items"
     lines = [f"{i}. [{'x' if it['done'] else ' '}] {it['text']}" for i, it in enumerate(items, 1)]
-    n = len(items)
-    lines.append(f"{n} {'item' if n == 1 else 'items'}")
+    lines.append(f"total: {len(items)}")
     return "\n".join(lines)
 
 
