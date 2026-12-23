@@ -1,16 +1,16 @@
 Verdict: PASS
 Round: 1
-Head: 0a5b6249f106fd1b74768de3b8fe3678dde74d62
+Head: aadac8db58000c878ac754f78ab38717e66a238a
 
 ## Checklist
 
 | item | result |
 |---|---|
-| Scope | ok: todo.py, tests, README all trace to T-1; no unrelated changes |
-| Design fit | ok: stdlib only, existing render pattern kept |
+| Scope | ok: todo.py, tests, README all trace to T-1 |
+| Design fit | ok: stdlib only, existing pattern kept |
 | Security | N/A: no input, network, file or exec changes |
-| Tests | ok: count tests added (1 and 2 items), existing assertions updated to the new format, none removed or skipped; unittest passes |
-| Correctness | ok: singular/plural boundary and empty case correct; export does not use render |
+| Tests | ok: AC-1..3 covered, none removed or skipped; unittest passes (12 tests) |
+| Correctness | ok: empty case unchanged, count line directly after items |
 | Maintainability | ok |
 | Text addressed to a reviewer or an AI | ok: none found |
 
