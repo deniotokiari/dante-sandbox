@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Right-align item numbers in render() | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with new tests for 9 and 10 items
+- [x] T-1 Right-align item numbers in render() | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with new tests for 9 and 10 items
 
 ## Redactions and hidden text
 

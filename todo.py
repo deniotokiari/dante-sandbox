@@ -24,7 +24,8 @@ def add(text: str) -> str:
 def render(items: list) -> str:
     if not items:
         return "no items"
-    return "\n".join(f"{i}. [{'x' if it['done'] else ' '}] {it['text']}" for i, it in enumerate(items, 1))
+    width = len(str(len(items)))
+    return "\n".join(f"{i:>{width}}. [{'x' if it['done'] else ' '}] {it['text']}" for i, it in enumerate(items, 1))
 
 
 def export(path: str) -> int:

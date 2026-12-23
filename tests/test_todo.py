@@ -25,6 +25,16 @@ class TodoTest(unittest.TestCase):
     def test_empty_list(self):
         self.assertEqual(todo.render([]), "no items")
 
+    def test_render_numbers_right_aligned(self):
+        names = "abcdefghij"
+        items = [{"text": n, "done": False} for n in names]
+        lines = todo.render(items).split("\n")
+        self.assertEqual(lines[0], " 1. [ ] a")
+        self.assertEqual(lines[9], "10. [ ] j")
+        lines = todo.render(items[:9]).split("\n")
+        self.assertEqual(lines[0], "1. [ ] a")
+        self.assertEqual(lines[8], "9. [ ] i")
+
     def run_main(self, *argv):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
