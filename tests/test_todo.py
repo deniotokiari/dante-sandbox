@@ -20,7 +20,12 @@ class TodoTest(unittest.TestCase):
 
     def test_add_and_list(self):
         todo.add("buy milk")
-        self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk")
+        self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk\n1 item")
+
+    def test_list_two_items_count(self):
+        todo.add("buy milk")
+        todo.add("call mum")
+        self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk\n2. [ ] call mum\n2 items")
 
     def test_empty_list(self):
         self.assertEqual(todo.render([]), "no items")
@@ -110,7 +115,7 @@ class TodoTest(unittest.TestCase):
 
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
-        self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
+        self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n1 item\n", ""))
         code, out, err = self.run_main("bogus")
         self.assertEqual((code, out), (2, ""))
         self.assertTrue(err.startswith("usage:"))

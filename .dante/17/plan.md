@@ -29,7 +29,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add count line to list output | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2, AC-3 | done when: `python3 -m unittest` passes with tests for AC-1..3
+- [x] T-1 Add count line to list output | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2, AC-3 | done when: `python3 -m unittest` passes with tests for AC-1..3
 
 ## Redactions and hidden text
 
