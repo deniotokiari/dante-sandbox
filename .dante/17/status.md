@@ -1,0 +1,22 @@
+---
+dante_version: 0.1.0
+pipeline: quick-fix
+reason: small output change to one command, one function, no new dependency or data shape change
+stage: awaiting-approval
+roles_done: []
+skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
+pr:
+qa_round: 0
+review_round: 0
+last_handled_at:
+parent:
+runs: [2026-12-23 plan]
+---
+
+## Questions
+
+| Q-n | from | to | question | answer | status |
+|---|---|---|---|---|---|
+
+## Deviations
+
