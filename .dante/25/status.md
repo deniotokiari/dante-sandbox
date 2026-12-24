@@ -5,7 +5,7 @@ reason: small bug-style fix in one function, 2 acceptance criteria, 1 task, no n
 stage: building
 roles_done: []
 skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
-pr:
+pr: 26
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-24T08:49:53Z 8027141393
