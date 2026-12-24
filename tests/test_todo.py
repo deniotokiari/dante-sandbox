@@ -115,6 +115,15 @@ class TodoTest(unittest.TestCase):
         self.assertEqual((code, out), (2, ""))
         self.assertTrue(err.startswith("usage:"))
 
+    def test_add_empty_text_rejected(self):
+        for argv in (("add", ""), ("add", "   "), ("add", " ", "")):
+            code, out, err = self.run_main(*argv)
+            self.assertEqual((code, out, err), (1, "", "error: text is empty\n"))
+        self.assertEqual(self.run_main("list"), (0, "no items\n", ""))
+
+    def test_add_multiple_words(self):
+        self.assertEqual(self.run_main("add", "buy", "milk"), (0, "added 1. buy milk\n", ""))
+
 
 if __name__ == "__main__":
     unittest.main()
