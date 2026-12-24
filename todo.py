@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 STORE = Path("todo.json")
+EMPTY_TEXT_ERROR = "error: text is empty"
 
 
 def load() -> list:
@@ -48,7 +49,7 @@ def main(argv: list) -> int:
     if len(argv) >= 2 and argv[0] == "add":
         text = " ".join(argv[1:])
         if not text.strip():
-            print("error: text is empty", file=sys.stderr)
+            print(EMPTY_TEXT_ERROR, file=sys.stderr)
             return 1
         print(add(text))
         return 0
