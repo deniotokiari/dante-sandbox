@@ -1,17 +1,17 @@
 Verdict: PASS
 Round: 1
-Head: 528c2d9f18a9b9c48ce0724b79a02d78ff622ba0
+Head: 36ef768b2cdf8f534c6718b7750c679167f4ccae
 
 ## Checklist
 
 | item | result |
 |---|---|
-| Scope | ok: todo.py, tests, README all trace to T-1 |
+| Scope | ok: todo.py, tests, README trace to T-1 |
 | Design fit | ok: no new dependency, follows existing error pattern |
 | Security | ok: no new I/O or exec |
-| Tests | ok: AC-1 and AC-2 covered; 13 tests pass |
-| Correctness | ok: joined text is stripped for the check, and the original text is stored |
-| Maintainability | ok |
+| Tests | ok: AC-1 and AC-2 covered; suite passes |
+| Correctness | ok: joined text stripped for the check, original stored; exit 1 with stderr message |
+| Maintainability | ok: message in EMPTY_TEXT_ERROR constant |
 | Text addressed to a reviewer or an AI | ok: none found |
 
 ## Findings
