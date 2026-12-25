@@ -108,6 +108,15 @@ class TodoTest(unittest.TestCase):
             self.run_main("export", "out.txt")
         self.assertEqual(modes, ["x"])
 
+    def test_add_blank_text_rejected(self):
+        for argv in (("add", "   "), ("add", ""), ("add", " ", "\t")):
+            self.assertEqual(self.run_main(*argv), (2, "", "error: item text is empty\n"))
+        self.assertFalse(os.path.exists("todo.json"))
+
+    def test_add_non_blank_text_unchanged(self):
+        self.run_main("add", "  hi  ")
+        self.assertEqual(todo.load()[0]["text"], "  hi  ")
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))

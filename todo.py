@@ -46,7 +46,11 @@ def export(path: str) -> int:
 
 def main(argv: list) -> int:
     if len(argv) >= 2 and argv[0] == "add":
-        print(add(" ".join(argv[1:])))
+        text = " ".join(argv[1:])
+        if not text.strip():
+            print("error: item text is empty", file=sys.stderr)
+            return 2
+        print(add(text))
         return 0
     if argv == ["list"]:
         print(render(load()))
