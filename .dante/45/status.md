@@ -4,11 +4,11 @@ pipeline: chore
 reason: CI upkeep only: add one compile check to the existing ci workflow
 chore_kind: ci
 stage: building
-roles_done: [devops, qa]
+roles_done: [devops, qa, reviewer]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
 pr: 47
 qa_round: 1
-review_round: 0
+review_round: 1
 last_handled_at: 2026-12-25T19:34:33Z 8074709935
 parent:
 runs: [2026-12-25 plan, 2026-12-25 build]
