@@ -5,7 +5,7 @@ reason: one message string and its test, no new dependency or shape change
 stage: building
 roles_done: [dev]
 skipped: [po, ba, uiux, sa: quick-fix]
-pr:
+pr: 42
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-25T14:56:04Z 8069253190
