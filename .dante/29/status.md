@@ -5,7 +5,7 @@ reason: the intake asks to cut the next release of the repo
 stage: building
 roles_done: ["devops"]
 skipped: ["po: release", "ba: release", "uiux: release", "sa: release", "qa: release"]
-pr:
+pr: 30
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-25T09:30:07Z 8062319079
