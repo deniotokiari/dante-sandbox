@@ -117,6 +117,10 @@ class TodoTest(unittest.TestCase):
         self.assertEqual(self.run_main("add", "  buy milk  "), (0, "added 1. buy milk\n", ""))
         self.assertEqual(todo.load()[0]["text"], "buy milk")
 
+    def test_add_function_trims_text(self):
+        self.assertEqual(todo.add("  buy milk  "), "added 1. buy milk")
+        self.assertEqual(todo.load()[0]["text"], "buy milk")
+
     def test_add_keeps_inner_spaces(self):
         self.run_main("add", "x y")
         self.assertEqual(todo.load()[0]["text"], "x y")

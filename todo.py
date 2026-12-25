@@ -16,6 +16,7 @@ def save(items: list) -> None:
 
 def add(text: str) -> str:
     items = load()
+    text = text.strip()
     items.append({"text": text, "done": False})
     save(items)
     return f"added {len(items)}. {text}"
@@ -46,8 +47,8 @@ def export(path: str) -> int:
 
 def main(argv: list) -> int:
     if len(argv) >= 2 and argv[0] == "add":
-        text = " ".join(argv[1:]).strip()
-        if not text:
+        text = " ".join(argv[1:])
+        if not text.strip():
             print("error: item text is empty", file=sys.stderr)
             return 2
         print(add(text))
