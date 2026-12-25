@@ -36,7 +36,7 @@
 
 ## Author write access
 
-yes (events file writer flag; issue author, no events present)
+not checked: no writer events in the events file (issue author: deniotokiari)
 
 ## Links
 

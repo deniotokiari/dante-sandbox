@@ -2,7 +2,7 @@
 dante_version: 0.1.0
 pipeline: quick-fix
 reason: one small bug fix in todo.py add: 1 acceptance criterion, 1 task, no new dependency or shape change
-stage: planning
+stage: awaiting-approval
 roles_done: []
 skipped: [po, ba, uiux, sa: quick-fix]
 pr:
