@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Reject blank text in add | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 todo.py add "   "` prints `error: item text is empty` to stderr, adds nothing, exits 2, and the unittest suite passes
+- [x] T-1 Reject blank text in add | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 todo.py add "   "` prints `error: item text is empty` to stderr, adds nothing, exits 2, and the unittest suite passes
 
 ## Redactions and hidden text
 
