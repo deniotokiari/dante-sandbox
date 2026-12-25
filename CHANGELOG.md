@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+### Changed
+
+- Upgrade dante to pre-v0.1.0: pin the caller workflow to a newer dante-ai revision and add the optional `pull_request: closed` trigger.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
