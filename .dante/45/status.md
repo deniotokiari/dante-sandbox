@@ -4,7 +4,7 @@ pipeline: chore
 reason: CI upkeep only: add one compile check to the existing ci workflow
 chore_kind: ci
 stage: building
-roles_done: []
+roles_done: [devops]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
 pr:
 qa_round: 0
@@ -20,4 +20,4 @@ runs: [2026-12-25 plan, 2026-12-25 build]
 |---|---|---|---|---|---|
 
 ## Deviations
-
+- human-check: Move .dante/45/ci/workflows/ci.yml to .github/workflows/ci.yml (Actions can't write under .github/), then confirm the ci run on the PR passes with the new compileall step

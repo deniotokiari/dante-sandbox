@@ -34,7 +34,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add compile check to ci | owner: devops | files: .dante/45/ci/workflows/ci.yml | tests: python3 -m compileall -q . | covers: AC-1 | done when: the check passes locally
+- [x] T-1 Add compile check to ci | owner: devops | files: .dante/45/ci/workflows/ci.yml | tests: python3 -m compileall -q . | covers: AC-1 | done when: the check passes locally
 
 ## Redactions and hidden text
 
