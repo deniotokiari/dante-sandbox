@@ -1,6 +1,6 @@
 Verdict: PASS
 Round: 1
-Head: 50ce081ce0ec89fb998b354a805f3518e45460c7
+Head: fef07202796dcd24fb633c88a1a9600695cae9f8
 
 # QA report: 41
 
@@ -23,6 +23,7 @@ Head: 50ce081ce0ec89fb998b354a805f3518e45460c7
 - `python3 -m unittest discover -s tests -t .`: exit 0, Ran 15 tests, OK.
 - lint/build: N/A. No old failures, no flaky tests.
 - Diff scan: no deleted, skipped or loosened tests; test_empty_list was strengthened. No stale "no items" string left outside .dante.
+- Re-verified at fef0720 after the README line was added (docs only): suite 15 tests OK, CLI checks repeated, same results.
 
 ## Acceptance tests added
 
