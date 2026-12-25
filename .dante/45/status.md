@@ -7,7 +7,7 @@ stage: building
 roles_done: [devops, qa, reviewer]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
 pr: 47
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-25T19:39:35Z 8074804660
 parent:
