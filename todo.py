@@ -24,7 +24,7 @@ def add(text: str) -> str:
 
 def render(items: list) -> str:
     if not items:
-        return "no items"
+        return "no items yet"
     return "\n".join(f"{i}. [{'x' if it['done'] else ' '}] {it['text']}" for i, it in enumerate(items, 1))
 
 

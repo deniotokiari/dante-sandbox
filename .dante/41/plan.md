@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Change the empty-list message to `no items yet` | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes and `render([])` returns `no items yet`
+- [x] T-1 Change the empty-list message to `no items yet` | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes and `render([])` returns `no items yet`
 
 ## Redactions and hidden text
 
