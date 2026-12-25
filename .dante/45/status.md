@@ -8,7 +8,7 @@ roles_done: [devops, qa, reviewer]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
 pr: 47
 qa_round: 1
-review_round: 0
+review_round: 1
 last_handled_at: 2026-12-25T19:39:35Z 8074804660
 parent:
 runs: [2026-12-25 plan, 2026-12-25 build, 2026-12-25 review round]
