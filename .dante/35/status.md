@@ -19,4 +19,4 @@ runs: ["2026-12-25 plan", "2026-12-25 build", "2026-12-25 review round"]
 |---|---|---|---|---|---|
 
 ## Deviations
-- review: review_comment 5054237385: pending 5054237385
+- review: review_comment 5054237385: fixed in dc60c47
