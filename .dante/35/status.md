@@ -3,9 +3,9 @@ dante_version: 0.2.0
 pipeline: quick-fix
 reason: one-line behavior fix in add, one task, no new dependency or data shape change
 stage: building
-roles_done: []
+roles_done: [dev]
 skipped: [po, ba, uiux, sa]
-pr:
+pr: 36
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-25T09:57:25Z 8062877727
