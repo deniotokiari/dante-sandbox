@@ -3,7 +3,7 @@ dante_version: 0.1.0
 pipeline: release
 reason: the intake asks to cut the next release of the repo
 stage: building
-roles_done: []
+roles_done: ["devops"]
 skipped: ["po: release", "ba: release", "uiux: release", "sa: release", "qa: release"]
 pr:
 qa_round: 0
@@ -20,3 +20,4 @@ runs: ["2026-12-25 plan", "2026-12-25 build"]
 
 ## Deviations
 
+- human-check: Review the release PR diff: pyproject.toml version 0.1.1 and the CHANGELOG 0.1.1 section
