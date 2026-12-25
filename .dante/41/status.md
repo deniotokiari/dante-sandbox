@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: quick-fix
 reason: one message string and its test, no new dependency or shape change
 stage: building
-roles_done: []
+roles_done: [dev]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr:
 qa_round: 0
