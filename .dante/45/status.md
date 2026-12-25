@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: chore
 reason: CI upkeep only: add one compile check to the existing ci workflow
 chore_kind: ci
-stage: building
+stage: in-review
 roles_done: [devops, qa, reviewer]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
 pr: 47
