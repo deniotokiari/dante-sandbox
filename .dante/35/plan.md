@@ -29,7 +29,7 @@
 
 ## Tasks
 
-- [ ] T-1 Trim text in add | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes and `add "  buy milk  "` prints `added 1. buy milk`
+- [x] T-1 Trim text in add | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes and `add "  buy milk  "` prints `added 1. buy milk`
 
 ## Redactions and hidden text
 

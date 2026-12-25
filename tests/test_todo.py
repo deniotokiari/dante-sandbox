@@ -113,9 +113,13 @@ class TodoTest(unittest.TestCase):
             self.assertEqual(self.run_main(*argv), (2, "", "error: item text is empty\n"))
         self.assertFalse(os.path.exists("todo.json"))
 
-    def test_add_non_blank_text_unchanged(self):
-        self.run_main("add", "  hi  ")
-        self.assertEqual(todo.load()[0]["text"], "  hi  ")
+    def test_add_trims_surrounding_whitespace(self):
+        self.assertEqual(self.run_main("add", "  buy milk  "), (0, "added 1. buy milk\n", ""))
+        self.assertEqual(todo.load()[0]["text"], "buy milk")
+
+    def test_add_keeps_inner_spaces(self):
+        self.run_main("add", "x y")
+        self.assertEqual(todo.load()[0]["text"], "x y")
 
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
