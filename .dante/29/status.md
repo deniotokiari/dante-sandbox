@@ -2,7 +2,7 @@
 dante_version: 0.1.0
 pipeline: release
 reason: the intake asks to cut the next release of the repo
-stage: building
+stage: in-review
 roles_done: ["devops", "reviewer"]
 skipped: ["po: release", "ba: release", "uiux: release", "sa: release", "qa: release"]
 pr: 30
