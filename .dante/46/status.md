@@ -4,7 +4,7 @@ pipeline: chore
 reason: upkeep only: upgrade outdated dependencies
 chore_kind: deps
 stage: building
-roles_done: []
+roles_done: [devops]
 skipped: [po, ba, uiux, sa: chore]
 pr:
 qa_round: 0

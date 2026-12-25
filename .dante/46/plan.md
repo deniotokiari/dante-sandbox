@@ -33,8 +33,8 @@
 
 ## Tasks
 
-- [ ] T-1 Bump requests | owner: devops | files: requirements.txt | tests: python3 -m unittest discover -s tests -t . | covers: AC-1 | done when: the version is bumped by the package manager
-- [ ] T-2 Fix breakage from the bump | owner: dev | files: as needed | tests: python3 -m unittest discover -s tests -t . | covers: AC-1 | done when: the test suite passes (no change when nothing broke)
+- [x] T-1 Bump requests | owner: devops | files: requirements.txt | tests: python3 -m unittest discover -s tests -t . | covers: AC-1 | done when: the version is bumped by the package manager
+- [x] T-2 Fix breakage from the bump | owner: dev | files: as needed | tests: python3 -m unittest discover -s tests -t . | covers: AC-1 | done when: the test suite passes (no change when nothing broke) (no change needed: suite passes after the bump)
 
 ## Redactions and hidden text
 
