@@ -19,4 +19,4 @@ runs: [2026-12-25 plan, 2026-12-25 build, 2026-12-25 review round]
 |---|---|---|---|---|---|
 
 ## Deviations
-- review: review_comment 5055666380: pending 5055666380
+- review: review_comment 5055666380: fixed in ed1ed16 (README line added)
