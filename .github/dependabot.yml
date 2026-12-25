@@ -9,3 +9,7 @@ updates:
     ignore:
       - dependency-name: deniotokiari/dante-ai
         update-types: ["version-update:semver-major"]
+    cooldown:
+      default-days: 3
+      exclude:
+        - "deniotokiari/dante-ai*"
