@@ -16,6 +16,7 @@ def save(items: list) -> None:
 
 def add(text: str) -> str:
     items = load()
+    text = text.strip()
     items.append({"text": text, "done": False})
     save(items)
     return f"added {len(items)}. {text}"
