@@ -6,7 +6,7 @@ chore_kind: ci
 stage: building
 roles_done: [devops]
 skipped: [po: chore, ba: chore, uiux: chore, sa: chore]
-pr:
+pr: 47
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-25T19:34:33Z 8074709935
