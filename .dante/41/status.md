@@ -6,7 +6,7 @@ stage: building
 roles_done: [dev, qa, reviewer]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr: 42
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-25T14:58:41Z 6508564451
 parent:
