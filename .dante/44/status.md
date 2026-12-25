@@ -3,8 +3,8 @@ dante_version: 0.2.1
 pipeline: chore
 reason: audit-only health report of CI and dependencies; nothing changes
 chore_kind: audit
-stage: building
-roles_done: []
+stage: done
+roles_done: [devops]
 skipped: ["po: chore", "ba: chore", "uiux: chore", "sa: chore"]
 pr:
 qa_round: 0
