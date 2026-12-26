@@ -6,7 +6,7 @@ chore_kind:
 stage: building
 roles_done: []
 skipped: [po, ba, uiux, sa]
-pr:
+pr: 57
 qa_round: 0
 review_round: 0
 last_handled_at: 2026-12-26T00:44:10Z 8080445775
