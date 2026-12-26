@@ -4,7 +4,7 @@ pipeline: feature
 reason: new behavior in an existing CLI (priority flag, JSON export) with two outcomes and two slices
 chore_kind:
 stage: planning
-roles_done: [po, ba]
+roles_done: [po, ba, uiux]
 skipped: []
 pr:
 qa_round: 0
