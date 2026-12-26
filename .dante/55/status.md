@@ -4,10 +4,10 @@ pipeline: feature
 reason: slice S-1 of #54
 chore_kind:
 stage: building
-roles_done: [dev]
+roles_done: [dev, qa]
 skipped: [po, ba, uiux, sa]
 pr: 57
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-26T00:44:10Z 8080445775
 parent: 54
