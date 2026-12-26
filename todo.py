@@ -32,11 +32,14 @@ def render(items: list) -> str:
 
 
 def export(path: str) -> int:
-    items = load()
+    items = [
+        {"text": it["text"], "done": it["done"], "high": it.get("high", False)}
+        for it in load()
+    ]
+    body = json.dumps(items, indent=2, ensure_ascii=False)
     try:
-        with open(path, "x") as f:
-            for it in items:
-                f.write(f"[{'x' if it['done'] else ' '}] {it['text']}\n")
+        with open(path, "x", encoding="utf-8") as f:
+            f.write(body)
     except FileExistsError:
         print(f"error: cannot export to {path}: file already exists", file=sys.stderr)
         return 1

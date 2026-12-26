@@ -3,6 +3,7 @@ import io
 import json
 import os
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -36,40 +37,63 @@ class TodoTest(unittest.TestCase):
         with open("todo.json", "w") as f:
             json.dump(items, f)
 
-    def test_export_two_items(self):
-        self.write_items([{"text": "buy milk", "done": False}, {"text": "call mum", "done": True}])
-        code, out, _ = self.run_main("export", "out.txt")
-        self.assertEqual((code, out), (0, "exported 2 items to out.txt\n"))
-        with open("out.txt") as f:
-            self.assertEqual(f.read(), "[ ] buy milk\n[x] call mum\n")
+    def read_json(self, path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
 
-    def test_export_normal_and_high_items_plain_text(self):
+    def test_export_two_items_json(self):
         self.write_items([
-            {"text": "Buy milk", "done": False, "high": False},
             {"text": "Pay rent", "done": False, "high": True},
+            {"text": "Buy milk", "done": True, "high": False},
         ])
-        code, out, _ = self.run_main("export", "out.txt")
-        self.assertEqual((code, out), (0, "exported 2 items to out.txt\n"))
-        with open("out.txt") as f:
-            self.assertEqual(f.read(), "[ ] Buy milk\n[ ] Pay rent\n")
+        code, out, err = self.run_main("export", "out.json")
+        self.assertEqual((code, out, err), (0, "exported 2 items to out.json\n", ""))
+        self.assertEqual(self.read_json("out.json"), [
+            {"text": "Pay rent", "done": False, "high": True},
+            {"text": "Buy milk", "done": True, "high": False},
+        ])
 
     def test_export_one_item_singular(self):
         self.write_items([{"text": "a", "done": False}])
         before = open("todo.json", "rb").read()
-        code, out, _ = self.run_main("export", "out.txt")
-        self.assertEqual((code, out), (0, "exported 1 item to out.txt\n"))
+        code, out, _ = self.run_main("export", "out.json")
+        self.assertEqual((code, out), (0, "exported 1 item to out.json\n"))
         self.assertEqual(open("todo.json", "rb").read(), before)
 
     def test_export_empty_and_missing_store(self):
         for setup in (lambda: self.write_items([]), lambda: None):
-            if os.path.exists("out.txt"):
-                os.remove("out.txt")
+            if os.path.exists("out.json"):
+                os.remove("out.json")
             setup()
-            code, out, _ = self.run_main("export", "out.txt")
-            self.assertEqual((code, out), (0, "exported 0 items to out.txt\n"))
-            self.assertEqual(os.path.getsize("out.txt"), 0)
+            code, out, _ = self.run_main("export", "out.json")
+            self.assertEqual((code, out), (0, "exported 0 items to out.json\n"))
+            self.assertEqual(self.read_json("out.json"), [])
             if os.path.exists("todo.json"):
                 os.remove("todo.json")
+
+    def test_export_legacy_item_gets_high_false(self):
+        self.write_items([{"text": "Old", "done": False}])
+        self.run_main("export", "out.json")
+        self.assertEqual(self.read_json("out.json"), [{"text": "Old", "done": False, "high": False}])
+
+    def test_export_unicode_and_quotes(self):
+        text = 'Say "hi" caf\u00e9'
+        self.write_items([{"text": text, "done": False, "high": False}])
+        self.run_main("export", "out.json")
+        self.assertEqual(self.read_json("out.json")[0]["text"], text)
+
+    def test_export_txt_target_is_json(self):
+        self.write_items([{"text": "a", "done": True, "high": False}])
+        self.run_main("export", "out.txt")
+        self.assertEqual(self.read_json("out.txt"), [{"text": "a", "done": True, "high": False}])
+
+    def test_export_1000_items(self):
+        self.write_items([{"text": f"item {i}", "done": False, "high": False} for i in range(1000)])
+        start = time.monotonic()
+        code, out, _ = self.run_main("export", "out.json")
+        self.assertLess(time.monotonic() - start, 2)
+        self.assertEqual((code, out), (0, "exported 1000 items to out.json\n"))
+        self.assertEqual(len(self.read_json("out.json")), 1000)
 
     def test_export_usage_errors(self):
         for argv in (("export",), ("export", "a.txt", "b.txt")):
@@ -84,9 +108,8 @@ class TodoTest(unittest.TestCase):
         with open("out.txt", "w") as f:
             f.write("keep me")
         code, out, err = self.run_main("export", "out.txt")
-        self.assertNotEqual(code, 0)
-        self.assertEqual(out, "")
-        self.assertIn("out.txt", err)
+        self.assertEqual((code, out), (1, ""))
+        self.assertEqual(err, "error: cannot export to out.txt: file already exists\n")
         with open("out.txt") as f:
             self.assertEqual(f.read(), "keep me")
 
@@ -102,7 +125,8 @@ class TodoTest(unittest.TestCase):
         code, out, err = self.run_main("export", "missing/out.txt")
         self.assertNotEqual(code, 0)
         self.assertEqual(out, "")
-        self.assertTrue(err.startswith("error:"))
+        self.assertEqual(code, 1)
+        self.assertTrue(err.startswith("error: cannot export to missing/out.txt:"))
         self.assertNotIn("Traceback", err)
         self.assertFalse(os.path.exists("missing"))
 
