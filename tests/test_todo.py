@@ -126,6 +126,25 @@ class TodoTest(unittest.TestCase):
         self.run_main("add", "x y")
         self.assertEqual(todo.load()[0]["text"], "x y")
 
+    def test_add_high(self):
+        self.assertEqual(self.run_main("add", "--high", "Pay", "rent"), (0, "added 1. Pay rent\n", ""))
+        self.assertEqual(todo.load(), [{"text": "Pay rent", "done": False, "high": True}])
+
+    def test_add_plain_stores_high_false(self):
+        self.run_main("add", "Buy milk")
+        self.assertEqual(todo.load(), [{"text": "Buy milk", "done": False, "high": False}])
+
+    def test_add_high_without_text_rejected(self):
+        self.write_items([])
+        before = open("todo.json", "rb").read()
+        for argv in (("add", "--high"), ("add", "--high", "   ")):
+            self.assertEqual(self.run_main(*argv), (2, "", "error: item text is empty\n"))
+        self.assertEqual(open("todo.json", "rb").read(), before)
+
+    def test_add_high_only_first_argument(self):
+        self.assertEqual(self.run_main("add", "Pay", "--high"), (0, "added 1. Pay --high\n", ""))
+        self.assertEqual(todo.load(), [{"text": "Pay --high", "done": False, "high": False}])
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
