@@ -43,6 +43,16 @@ class TodoTest(unittest.TestCase):
         with open("out.txt") as f:
             self.assertEqual(f.read(), "[ ] buy milk\n[x] call mum\n")
 
+    def test_export_normal_and_high_items_plain_text(self):
+        self.write_items([
+            {"text": "Buy milk", "done": False, "high": False},
+            {"text": "Pay rent", "done": False, "high": True},
+        ])
+        code, out, _ = self.run_main("export", "out.txt")
+        self.assertEqual((code, out), (0, "exported 2 items to out.txt\n"))
+        with open("out.txt") as f:
+            self.assertEqual(f.read(), "[ ] Buy milk\n[ ] Pay rent\n")
+
     def test_export_one_item_singular(self):
         self.write_items([{"text": "a", "done": False}])
         before = open("todo.json", "rb").read()
