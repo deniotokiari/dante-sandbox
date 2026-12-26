@@ -145,6 +145,23 @@ class TodoTest(unittest.TestCase):
         self.assertEqual(self.run_main("add", "Pay", "--high"), (0, "added 1. Pay --high\n", ""))
         self.assertEqual(todo.load(), [{"text": "Pay --high", "done": False, "high": False}])
 
+    def test_list_high_mixed_and_done(self):
+        self.write_items([
+            {"text": "Pay rent", "done": False, "high": True},
+            {"text": "Buy milk", "done": False, "high": False},
+            {"text": "Call", "done": True, "high": True},
+        ])
+        self.assertEqual(
+            self.run_main("list"),
+            (0, "1. [ ] ! Pay rent\n2. [ ] Buy milk\n3. [x] ! Call\n", ""),
+        )
+
+    def test_list_legacy_item_and_add_high(self):
+        self.write_items([{"text": "Old", "done": False}])
+        self.assertEqual(self.run_main("list"), (0, "1. [ ] Old\n", ""))
+        self.run_main("add", "--high", "New")
+        self.assertEqual(self.run_main("list"), (0, "1. [ ] Old\n2. [ ] ! New\n", ""))
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
