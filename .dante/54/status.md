@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: feature
 reason: new behavior in an existing CLI (priority flag, JSON export) with two outcomes and two slices
 chore_kind:
-stage: planning
+stage: awaiting-approval
 roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
