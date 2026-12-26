@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `add --high` marks an item as high priority; `list` shows it with a `! ` prefix. Existing items stay normal priority.
+
 ## [0.1.1] - 2026-12-25
 
 ### Changed

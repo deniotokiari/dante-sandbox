@@ -39,7 +39,7 @@
 - [x] T-1 `add --high`: parse option, store `high`, usage text | owner: dev | files: todo.py | tests: tests/test_todo.py | covers: AC-1, AC-3, AC-7, AC-9 | done when: unittest passes for add --high, plain add, blank text exit 2, `add Pay --high` literal
 - [x] T-2 `list` shows `! ` prefix, legacy items read as not high | owner: dev | files: todo.py | tests: tests/test_todo.py | covers: AC-2, AC-4, AC-5, AC-6, AC-8 | done when: unittest passes for high, mixed, done+high and legacy list output
 - [x] T-3 Regression test: plain-text export unchanged in slice 1 | owner: dev | files: tests/test_todo.py | tests: tests/test_todo.py | covers: AC-10 | done when: unittest passes for text export of normal and high items
-- [ ] T-4 Docs for priority: README add/list and `!` caveat, CHANGELOG Added | owner: dev | files: README.md, CHANGELOG.md | tests: none | covers: AC-2 | done when: README documents `add --high` and `! ` prefix; CHANGELOG Unreleased lists it
+- [x] T-4 Docs for priority: README add/list and `!` caveat, CHANGELOG Added | owner: dev | files: README.md, CHANGELOG.md | tests: none | covers: AC-2 | done when: README documents `add --high` and `! ` prefix; CHANGELOG Unreleased lists it
 
 ## Redactions and hidden text
 
