@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: feature
 reason: new behavior in an existing CLI (priority flag, JSON export) with two outcomes and two slices
 chore_kind:
-stage: building
+stage: done
 roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
@@ -12,8 +12,8 @@ review_round: 0
 last_handled_at: 2026-12-26T00:37:04Z 8080308039
 parent:
 slice:
-children:
-split: pending
+children: S-1 #55, S-2 #56
+split:
 runs:
   - 2026-12-26 plan
   - 2026-12-26 build

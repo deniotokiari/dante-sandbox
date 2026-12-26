@@ -10,8 +10,8 @@
 
 ## Slices
 
-- S-1 Priority flag | tasks: T-1, T-2, T-3, T-4 | depends on: none
-- S-2 JSON export | tasks: T-5, T-6 | depends on: S-1
+- S-1 Priority flag | tasks: T-1, T-2, T-3, T-4 | depends on: none → #55
+- S-2 JSON export | tasks: T-5, T-6 | depends on: S-1 → #56
 
 Approving creates one issue per slice (no `dante` label); each child then gets its own plan and PR.
 
