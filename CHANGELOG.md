@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - `add --high` marks an item as high priority; `list` shows it with a `! ` prefix. Existing items stay normal priority.
 
+### Changed
+
+- **Breaking:** `export <file>` now writes JSON (`[{"text", "done", "high"}, ...]`) instead of plain text lines, regardless of file extension, and prints `exported N items to <file>`. It still never overwrites an existing file.
+
 ## [0.1.1] - 2026-12-25
 
 ### Changed
