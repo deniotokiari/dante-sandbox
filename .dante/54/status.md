@@ -4,7 +4,7 @@ pipeline: feature
 reason: new behavior in an existing CLI (priority flag, JSON export) with two outcomes and two slices
 chore_kind:
 stage: planning
-roles_done: []
+roles_done: [po]
 skipped: []
 pr:
 qa_round: 0
@@ -22,6 +22,7 @@ runs:
 
 | Q-n | from | to | question | answer | status |
 |---|---|---|---|---|---|
+| Q-1 | po | human | Should JSON export replace the existing plain-text export outright, with no format option? | default: yes, replace | open |
 
 ## Deviations
 
