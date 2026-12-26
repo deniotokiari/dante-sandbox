@@ -37,7 +37,7 @@
 ## Tasks
 
 - [x] T-5 JSON export replaces plain text (build body first, mode `x`) | owner: dev | files: todo.py | tests: tests/test_todo.py | covers: AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19 | done when: unittest passes for JSON content, singular/plural message, empty, legacy, exists, missing dir, unicode, `.txt` target, 1000 items; old text-export test from T-3 updated
-- [ ] T-6 Docs for JSON export: README export section, CHANGELOG Changed (breaking) | owner: dev | files: README.md, CHANGELOG.md | tests: none | covers: AC-11 | done when: README describes the JSON format and never-overwrite; CHANGELOG notes the breaking change
+- [x] T-6 Docs for JSON export: README export section, CHANGELOG Changed (breaking) | owner: dev | files: README.md, CHANGELOG.md | tests: none | covers: AC-11 | done when: README describes the JSON format and never-overwrite; CHANGELOG notes the breaking change
 
 ## Redactions and hidden text
 
