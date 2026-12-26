@@ -4,7 +4,7 @@ pipeline: feature
 reason: slice S-1 of #54
 chore_kind:
 stage: building
-roles_done: []
+roles_done: [dev]
 skipped: [po, ba, uiux, sa]
 pr: 57
 qa_round: 0
