@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: feature
 reason: slice S-2 of #54
 chore_kind:
-stage: building
+stage: in-review
 roles_done: [dev, qa, reviewer]
 skipped: [po, ba, uiux, sa: slice S-2 of #54]
 pr: 58
