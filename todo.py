@@ -14,10 +14,10 @@ def save(items: list) -> None:
     STORE.write_text(json.dumps(items, indent=2))
 
 
-def add(text: str) -> str:
+def add(text: str, high: bool = False) -> str:
     items = load()
     text = text.strip()
-    items.append({"text": text, "done": False})
+    items.append({"text": text, "done": False, "high": high})
     save(items)
     return f"added {len(items)}. {text}"
 
@@ -25,7 +25,10 @@ def add(text: str) -> str:
 def render(items: list) -> str:
     if not items:
         return "no items yet"
-    return "\n".join(f"{i}. [{'x' if it['done'] else ' '}] {it['text']}" for i, it in enumerate(items, 1))
+    return "\n".join(
+        f"{i}. [{'x' if it['done'] else ' '}] {'! ' if it.get('high', False) else ''}{it['text']}"
+        for i, it in enumerate(items, 1)
+    )
 
 
 def export(path: str) -> int:
@@ -47,18 +50,19 @@ def export(path: str) -> int:
 
 def main(argv: list) -> int:
     if len(argv) >= 2 and argv[0] == "add":
-        text = " ".join(argv[1:])
+        high = argv[1] == "--high"
+        text = " ".join(argv[2:] if high else argv[1:])
         if not text.strip():
             print("error: item text is empty", file=sys.stderr)
             return 2
-        print(add(text))
+        print(add(text, high))
         return 0
     if argv == ["list"]:
         print(render(load()))
         return 0
     if len(argv) == 2 and argv[0] == "export":
         return export(argv[1])
-    print("usage: todo.py add <text> | list | export <file>", file=sys.stderr)
+    print("usage: todo.py add [--high] <text> | list | export <file>", file=sys.stderr)
     return 2
 
 
