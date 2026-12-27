@@ -24,7 +24,7 @@ def add(text: str, high: bool = False) -> str:
 
 def render(items: list) -> str:
     if not items:
-        return "no items yet"
+        return "nothing to do"
     return "\n".join(
         f"{i}. [{'x' if it['done'] else ' '}] {'! ' if it.get('high', False) else ''}{it['text']}"
         for i, it in enumerate(items, 1)
