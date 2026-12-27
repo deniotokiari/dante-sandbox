@@ -4,7 +4,7 @@ pipeline: feature
 reason: new user-facing screen (static web page) in an existing product; several outcomes (title, filter, checkboxes, empty state)
 chore_kind:
 stage: planning
-roles_done: [po, ba, uiux]
+roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
 automerge: off
