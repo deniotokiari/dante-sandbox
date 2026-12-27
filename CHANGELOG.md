@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - **Breaking:** `export <file>` now writes JSON (`[{"text", "done", "high"}, ...]`) instead of plain text lines, regardless of file extension, and prints `exported N items to <file>`. It still never overwrites an existing file.
+- `list` prints `No todos.` when the list is empty.
 
 ## [0.1.1] - 2026-12-25
 
