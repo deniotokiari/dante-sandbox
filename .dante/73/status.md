@@ -25,4 +25,4 @@ runs: [2026-12-27 plan, 2026-12-27 build, 2026-12-27 review round]
 
 ## Deviations
 
-- review: review_comment 5065853678: pending 5065853678
+- review: review_comment 5065853678: fixed in ba4b43b
