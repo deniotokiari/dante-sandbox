@@ -1,0 +1,28 @@
+---
+dante_version: 0.2.1
+pipeline: quick-fix
+reason: one-string change in todo.py plus its test and README line; 1 criterion, 1 task, no new dependency
+chore_kind:
+stage: awaiting-approval
+roles_done: []
+skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
+pr:
+automerge: off
+qa_round: 0
+review_round: 0
+last_handled_at:
+parent:
+slice:
+children:
+split:
+runs: ["2026-12-27 plan"]
+---
+
+## Questions
+
+| Q-n | from | to | question | answer | status |
+|---|---|---|---|---|---|
+
+## Deviations
+
+- automerge-state failed (script error, no PR yet); recorded as off
