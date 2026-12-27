@@ -201,7 +201,9 @@ class TodoTest(unittest.TestCase):
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
         code, out, err = self.run_main("bogus")
         self.assertEqual((code, out), (2, ""))
-        self.assertTrue(err.startswith("usage:"))
+        self.assertEqual(
+            err, "usage: todo.py add [--high] <text> | export <file> | list\n"
+        )
 
 
 if __name__ == "__main__":

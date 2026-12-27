@@ -29,7 +29,7 @@
 
 ## Tasks
 
-- [ ] T-1 Alphabetize the usage line and assert it in the test | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes
+- [x] T-1 Alphabetize the usage line and assert it in the test | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest discover -s tests -t .` passes
 
 ## Redactions and hidden text
 
