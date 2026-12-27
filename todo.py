@@ -65,7 +65,11 @@ def main(argv: list) -> int:
         return 0
     if len(argv) == 2 and argv[0] == "export":
         return export(argv[1])
-    print("usage: todo.py add [--high] <text> | list | export <file>", file=sys.stderr)
+    if argv == ["clear"]:
+        save([])
+        print("Cleared.")
+        return 0
+    print("usage: todo.py add [--high] <text> | list | export <file> | clear", file=sys.stderr)
     return 2
 
 
