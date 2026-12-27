@@ -63,9 +63,13 @@ def main(argv: list) -> int:
     if argv == ["list"]:
         print(render(load()))
         return 0
+    if argv == ["count"]:
+        n = len(load())
+        print(f"{n} {'item' if n == 1 else 'items'}")
+        return 0
     if len(argv) == 2 and argv[0] == "export":
         return export(argv[1])
-    print("usage: todo.py add [--high] <text> | list | export <file>", file=sys.stderr)
+    print("usage: todo.py add [--high] <text> | list | count | export <file>", file=sys.stderr)
     return 2
 
 

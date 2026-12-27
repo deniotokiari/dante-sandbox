@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add `count` command and test | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: unittest passes with the new count tests
+- [x] T-1 Add `count` command and test | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: unittest passes with the new count tests
 
 ## Redactions and hidden text
 

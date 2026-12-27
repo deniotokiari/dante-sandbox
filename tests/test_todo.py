@@ -196,6 +196,18 @@ class TodoTest(unittest.TestCase):
         self.run_main("add", "--high", "New")
         self.assertEqual(self.run_main("list"), (0, "1. [ ] Old\n2. [ ] ! New\n", ""))
 
+    def test_count_three_one_and_empty(self):
+        self.assertEqual(self.run_main("count"), (0, "0 items\n", ""))
+        self.write_items([{"text": "a", "done": False}])
+        self.assertEqual(self.run_main("count"), (0, "1 item\n", ""))
+        self.write_items([{"text": t, "done": False} for t in "abc"])
+        self.assertEqual(self.run_main("count"), (0, "3 items\n", ""))
+
+    def test_count_extra_arguments_usage_error(self):
+        code, out, err = self.run_main("count", "x")
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("usage:"))
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
