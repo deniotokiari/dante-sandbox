@@ -4,11 +4,11 @@ pipeline: quick-fix
 reason: one-string change in todo.py plus its test and README line; 1 criterion, 1 task, no new dependency
 chore_kind:
 stage: building
-roles_done: []
+roles_done: ["dev", "qa"]
 skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
 pr: 71
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-27T09:36:30Z 8117087467
 parent:
