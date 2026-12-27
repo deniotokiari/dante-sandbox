@@ -30,7 +30,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add the todo.json warning note to README.md | owner: dev | files: README.md | tests: none | covers: AC-1 | done when: README.md contains the note and `python3 -m unittest discover -s tests -t .` still passes
+- [x] T-1 Add the todo.json warning note to README.md | owner: dev | files: README.md | tests: none | covers: AC-1 | done when: README.md contains the note and `python3 -m unittest discover -s tests -t .` still passes
 
 ## Redactions and hidden text
 
