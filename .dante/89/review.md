@@ -1,18 +1,18 @@
 Verdict: PASS
 Round: 1
-Head: 2bc31579df8f3b7c5a3c4ee364c987a3e8b9426d
+Head: df4d7292b7ecee8db4930fc49f0062d5cc0485d8
 Risk: low
 
 ## Checklist
 
-- Scope: ok (todo.py and tests trace to T-1)
+- Scope: ok (todo.py, tests, README trace to T-1)
 - Design fit: ok
-- Security: ok (no input, network or exec)
+- Security: ok
 - Tests: ok (two new tests; 30 pass)
-- Correctness: ok (`count` with extra args falls to usage error, consistent with `clear`)
-- Maintainability: finding R-1
+- Correctness: ok
+- Maintainability: ok (R-1 fixed: README documents count)
 - Reviewer text: ok
 
 ## Findings
 
-- R-1 non-blocking, README.md:11: the command list documents each subcommand but not `count`. Add a line, for example "`python3 todo.py count`: print the number of items."
+none
