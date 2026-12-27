@@ -24,5 +24,5 @@ runs: ["2026-12-27 plan", "2026-12-27 build", "2026-12-27 review round"]
 |---|---|---|---|---|---|
 
 ## Deviations
-- review: review 6521986728: pending README mention of count
+- review: review 6521986728: fixed in 4e9e1c8 (README documents count)
 - review: pr_comment 8123233414: "retry" is not actionable at in-review; answered as reply-only
