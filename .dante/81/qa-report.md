@@ -1,6 +1,6 @@
 Verdict: PASS
 Round: 1
-Head: aa730ad03c0c4205c9402725d88ebdf3fbe53eae
+Head: ee84876fe4d6ea71bfb059f3c1e168c3e68148ab
 
 ## Test plan
 - AC-1: existing test `test_empty_list` (render([]) and main list, exit 0) plus check: `python3 todo.py list` in an empty dir.
@@ -11,7 +11,7 @@ Head: aa730ad03c0c4205c9402725d88ebdf3fbe53eae
 - Check in empty temp dir: `python3 todo.py list` printed `No todos.`, exit 0 (agent-executed)
 
 ## Diff scan
-Only todo.py, README.md and the one test changed to the new string. No deleted, skipped or loosened tests.
+todo.py, README.md, one test and a CHANGELOG.md line (`list` prints `No todos.`) changed. No deleted, skipped or loosened tests.
 
 ## Acceptance tests added
 none
