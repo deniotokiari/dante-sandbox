@@ -3,7 +3,7 @@ dante_version: 0.4.0
 pipeline: quick-fix
 reason: one-line behavior change to the empty-list message, 1 AC, 1 task, no new dependency
 chore_kind:
-stage: planning
+stage: awaiting-approval
 roles_done: []
 skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
 pr:
