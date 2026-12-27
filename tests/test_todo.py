@@ -213,6 +213,14 @@ class TodoTest(unittest.TestCase):
         self.assertTrue(err.startswith("usage:"))
         self.assertEqual(len(todo.load()), 1)
 
+    def test_count_two_todos(self):
+        self.run_main("add", "a")
+        self.run_main("add", "b")
+        self.assertEqual(self.run_main("count"), (0, "2\n", ""))
+
+    def test_count_no_todos(self):
+        self.assertEqual(self.run_main("count"), (0, "0\n", ""))
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))

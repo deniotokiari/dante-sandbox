@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add `count` command | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest discover -s tests -t .` passes and `python3 todo.py count` prints the number of todos
+- [x] T-1 Add `count` command | owner: dev | files: todo.py, tests/test_todo.py | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest discover -s tests -t .` passes and `python3 todo.py count` prints the number of todos
 
 ## Redactions and hidden text
 

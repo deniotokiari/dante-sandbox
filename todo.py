@@ -69,7 +69,10 @@ def main(argv: list) -> int:
         save([])
         print("Cleared.")
         return 0
-    print("usage: todo.py add [--high] <text> | list | export <file> | clear", file=sys.stderr)
+    if argv == ["count"]:
+        print(len(load()))
+        return 0
+    print("usage: todo.py add [--high] <text> | list | export <file> | clear | count", file=sys.stderr)
     return 2
 
 
