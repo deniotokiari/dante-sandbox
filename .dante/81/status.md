@@ -4,9 +4,9 @@ pipeline: quick-fix
 reason: one-line behavior change to the empty-list message, 1 AC, 1 task, no new dependency
 chore_kind:
 stage: building
-roles_done: []
+roles_done: [dev]
 skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
-pr:
+pr: 82
 automerge: off
 qa_round: 0
 review_round: 0
