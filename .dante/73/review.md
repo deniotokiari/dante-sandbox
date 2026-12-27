@@ -1,6 +1,6 @@
 Verdict: PASS
 Round: 1
-Head: 27c7caf6f6c2326dd00ee0ecd5db67a35bfbd0d7
+Head: b20116674e338a6134aa65639ad4f2c8be89a8b0
 Risk: low
 
 ## Checklist
@@ -10,7 +10,7 @@ Risk: low
 - Security: ok (no new input, file, network or exec paths)
 - Tests: ok (covers 0, 1 and 3 items and the extra-argument usage error; 27 tests pass; none removed or loosened)
 - Correctness: ok
-- Maintainability: ok (the singular/plural logic duplicates export's, which is trivial)
+- Maintainability: ok
 - Text addressed to a reviewer or an AI: ok (none found)
 
 ## Findings
