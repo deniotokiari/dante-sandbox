@@ -3,7 +3,7 @@ dante_version: 0.3.0
 pipeline: quick-fix
 reason: one new short docs file, 1 acceptance criterion, 1 task, no code or dependency change
 chore_kind:
-stage: planning
+stage: awaiting-approval
 roles_done: []
 skipped: [po: quick-fix, ba: quick-fix, uiux: quick-fix, sa: quick-fix]
 pr:
