@@ -4,11 +4,11 @@ pipeline: quick-fix
 reason: small new CLI subcommand, one acceptance criterion, one task, no new dependency
 chore_kind:
 stage: building
-roles_done: []
+roles_done: ["dev", "qa"]
 skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
 pr: 90
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-27T14:54:16Z 8123129206
 parent:
