@@ -4,12 +4,12 @@ pipeline: quick-fix
 reason: one-line usage string change plus its test; no new dependency or API shape change
 chore_kind:
 stage: building
-roles_done: ["dev", "qa"]
+roles_done: ["dev", "qa", "reviewer"]
 skipped: ["po, ba, uiux, sa: quick-fix"]
 pr: 69
 automerge: off
 qa_round: 1
-review_round: 0
+review_round: 1
 last_handled_at: 2026-12-27T09:36:32Z 8117088148
 parent:
 slice:
