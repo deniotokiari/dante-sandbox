@@ -39,7 +39,7 @@ jobs:
          (github.event.pull_request.merged || github.event.action == 'synchronize') &&
          startsWith(github.event.pull_request.head.ref, 'dante/') &&
          github.event.pull_request.head.repo.full_name == github.repository))
-    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@3edb367b69c316ac9f40e7f490921e64c898e190 # canary: dante-ai issue-images
+    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@134f44a7762e4cfed399489dd30f8af58a531775 # canary: dante-ai step8-stitch
     with:
       caller_version: 1
       # Auto-merge (design 5.12), off by default. Only people who can merge workflow changes can turn it on.
@@ -52,3 +52,5 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # Optional: a human writer's fine-grained PAT; without it, auto-merged PRs start no workflows (design 5.6).
       DANTE_MERGE_TOKEN: ${{ secrets.DANTE_MERGE_TOKEN }}
+      # Stitch visuals, optional (design step 8): a Stitch API key for UI/UX, with stitch on in CLAUDE.md.
+      STITCH_API_KEY: ${{ secrets.STITCH_API_KEY }}

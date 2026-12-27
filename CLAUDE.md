@@ -7,4 +7,5 @@
 
 artifacts_dir: .dante
 prompt_paths:
+stitch: on
 <!-- dante:end -->
