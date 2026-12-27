@@ -3,19 +3,19 @@ dante_version: 0.4.0
 pipeline: quick-fix
 reason: small new CLI subcommand, one acceptance criterion, one task, no new dependency
 chore_kind:
-stage: awaiting-approval
+stage: building
 roles_done: []
 skipped: ["po: quick-fix", "ba: quick-fix", "uiux: quick-fix", "sa: quick-fix"]
 pr:
 automerge: off
 qa_round: 0
 review_round: 0
-last_handled_at:
+last_handled_at: 2026-12-27T14:54:16Z 8123129206
 parent:
 slice:
 children:
 split:
-runs: ["2026-12-27 plan"]
+runs: ["2026-12-27 plan", "2026-12-27 build"]
 ---
 
 ## Questions
