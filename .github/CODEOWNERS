@@ -1,0 +1,3 @@
+# Step 7 backstop (design 5.12): automation files need a code owner review.
+/.github/ @deniotokiari
+/CLAUDE.md @deniotokiari
