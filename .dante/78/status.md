@@ -3,7 +3,7 @@ dante_version: 0.3.0
 pipeline: feature
 reason: new user-facing screen (static web page) in an existing product; several outcomes (title, filter, checkboxes, empty state)
 chore_kind:
-stage: planning
+stage: awaiting-approval
 roles_done: [po, ba, uiux, sa]
 skipped: []
 pr:
