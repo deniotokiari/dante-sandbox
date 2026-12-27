@@ -24,8 +24,8 @@ class TodoTest(unittest.TestCase):
         self.assertEqual(todo.render(todo.load()), "1. [ ] buy milk")
 
     def test_empty_list(self):
-        self.assertEqual(todo.render([]), "no items yet")
-        self.assertEqual(self.run_main("list"), (0, "no items yet\n", ""))
+        self.assertEqual(todo.render([]), "nothing to do")
+        self.assertEqual(self.run_main("list"), (0, "nothing to do\n", ""))
 
     def run_main(self, *argv):
         out, err = io.StringIO(), io.StringIO()

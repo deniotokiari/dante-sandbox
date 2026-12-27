@@ -27,7 +27,7 @@
 
 ## Tasks
 
-- [ ] T-1 Change empty-list message | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with the new message
+- [x] T-1 Change empty-list message | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest` passes with the new message
 
 ## Redactions and hidden text
 
