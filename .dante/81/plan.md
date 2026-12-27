@@ -27,7 +27,7 @@
 
 ## Tasks
 
-- [ ] T-1 Print `No todos.` for an empty list | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest discover -s tests -t .` passes and `todo.py list` in an empty dir prints `No todos.`
+- [x] T-1 Print `No todos.` for an empty list | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1 | done when: `python3 -m unittest discover -s tests -t .` passes and `todo.py list` in an empty dir prints `No todos.`
 
 ## Redactions and hidden text
 
