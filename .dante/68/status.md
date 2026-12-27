@@ -3,7 +3,7 @@ dante_version: 0.2.1
 pipeline: quick-fix
 reason: one-line usage string change plus its test; no new dependency or API shape change
 chore_kind:
-stage: building
+stage: in-review
 roles_done: ["dev", "qa", "reviewer"]
 skipped: ["po, ba, uiux, sa: quick-fix"]
 pr: 69
