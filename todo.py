@@ -31,6 +31,11 @@ def render(items: list) -> str:
     )
 
 
+def count(items: list) -> str:
+    n = len(items)
+    return f"{n} {'item' if n == 1 else 'items'}"
+
+
 def export(path: str) -> int:
     items = [
         {"text": it["text"], "done": it["done"], "high": it.get("high", False)}
@@ -64,8 +69,7 @@ def main(argv: list) -> int:
         print(render(load()))
         return 0
     if argv == ["count"]:
-        n = len(load())
-        print(f"{n} {'item' if n == 1 else 'items'}")
+        print(count(load()))
         return 0
     if len(argv) == 2 and argv[0] == "export":
         return export(argv[1])
