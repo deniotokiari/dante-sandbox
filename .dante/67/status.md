@@ -4,11 +4,11 @@ pipeline: quick-fix
 reason: one-line README note, no code change
 chore_kind:
 stage: building
-roles_done: [dev]
+roles_done: [dev, qa]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr: 70
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-27T09:36:31Z 8117087798
 parent:
