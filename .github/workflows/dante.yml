@@ -39,7 +39,7 @@ jobs:
          (github.event.pull_request.merged || github.event.action == 'synchronize') &&
          startsWith(github.event.pull_request.head.ref, 'dante/') &&
          github.event.pull_request.head.repo.full_name == github.repository))
-    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@87dc1c0d1907e170cbc8102fe75ae5a9df308d58 # dante-ai PR 32 head
+    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@f2dc87829e3fe9ae5eaf6542c9d3461548d511e1 # pre-v0.3.0
     with:
       caller_version: 1
       # Auto-merge (design 5.12), off by default. Only people who can merge workflow changes can turn it on.
