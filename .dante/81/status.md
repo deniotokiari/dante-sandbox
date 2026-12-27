@@ -24,5 +24,5 @@ runs: ["2026-12-27 plan", "2026-12-27 build", "2026-12-27 review round"]
 |---|---|---|---|---|---|
 
 ## Deviations
-- review: review 6521849125: pending (add CHANGELOG line)
-- review: pr_comment 8122744825: pending (same request)
+- review: review 6521849125: fixed in 7bae844 (CHANGELOG line added)
+- review: pr_comment 8122744825: fixed in 7bae844 (same request)
