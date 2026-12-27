@@ -4,9 +4,9 @@ pipeline: quick-fix
 reason: one-line README note, no code change
 chore_kind:
 stage: building
-roles_done: []
+roles_done: [dev]
 skipped: [po, ba, uiux, sa: quick-fix]
-pr:
+pr: 70
 automerge: off
 qa_round: 0
 review_round: 0
