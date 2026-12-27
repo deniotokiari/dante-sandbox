@@ -9,6 +9,7 @@ A tiny to-do list on the command line. Standard library only.
 - `python3 todo.py list`: show all items, e.g. `1. [ ] buy milk`. High-priority items get a `! ` prefix after the done mark, e.g. `1. [ ] ! pay rent` or `2. [x] ! call mum`; items saved before priority existed show as normal. With no items it prints `No todos.`.
 - `python3 todo.py export <file>`: write all items to `<file>` as a JSON array of `{"text", "done", "high"}` objects, e.g. `[{"text": "Pay rent", "done": false, "high": true}]`. Items saved before priority existed export with `"high": false`. With no items the file holds `[]`. It prints `exported N items to <file>` (`exported 1 item to <file>` for one). There is no plain-text format, whatever the file extension. It never overwrites: if `<file>` already exists, or cannot be written (e.g. the directory is missing), it prints `error: cannot export to <file>: ...` and exits with code 1, leaving any existing file untouched.
 - `python3 todo.py clear`: remove all items. It prints `Cleared.` and exits with code 0, also when there were no items. Extra arguments are a usage error (exit code 2).
+- `python3 todo.py count`: print the number of items. It prints only the number, `0` when there are none.
 
 ## Tests
 
