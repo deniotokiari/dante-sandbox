@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Add `clear` command | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest` passes and `python3 todo.py clear` prints `Cleared.`
+- [x] T-1 Add `clear` command | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 -m unittest` passes and `python3 todo.py clear` prints `Cleared.`
 
 ## Redactions and hidden text
 

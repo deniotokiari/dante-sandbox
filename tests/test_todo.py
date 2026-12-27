@@ -196,6 +196,23 @@ class TodoTest(unittest.TestCase):
         self.run_main("add", "--high", "New")
         self.assertEqual(self.run_main("list"), (0, "1. [ ] Old\n2. [ ] ! New\n", ""))
 
+    def test_clear_removes_all_todos(self):
+        self.run_main("add", "a")
+        self.run_main("add", "b")
+        self.assertEqual(self.run_main("clear"), (0, "Cleared.\n", ""))
+        self.assertEqual(self.run_main("list"), (0, "No todos.\n", ""))
+
+    def test_clear_with_no_todos(self):
+        self.assertEqual(self.run_main("clear"), (0, "Cleared.\n", ""))
+        self.assertEqual(self.run_main("list"), (0, "No todos.\n", ""))
+
+    def test_clear_extra_arguments_is_usage_error(self):
+        self.write_items([{"text": "a", "done": False, "high": False}])
+        code, out, err = self.run_main("clear", "now")
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("usage:"))
+        self.assertEqual(len(todo.load()), 1)
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
