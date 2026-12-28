@@ -221,6 +221,51 @@ class TodoTest(unittest.TestCase):
     def test_count_no_todos(self):
         self.assertEqual(self.run_main("count"), (0, "0\n", ""))
 
+    def test_last_prints_newest_text(self):
+        self.run_main("add", "Buy milk")
+        self.run_main("add", "Call Bob")
+        self.assertEqual(self.run_main("last"), (0, "Call Bob\n", ""))
+
+    def test_last_single_item(self):
+        self.run_main("add", "Buy milk")
+        self.assertEqual(self.run_main("last"), (0, "Buy milk\n", ""))
+
+    def test_last_high_item_is_bare_text(self):
+        self.run_main("add", "--high", "Pay rent")
+        self.assertEqual(self.run_main("last"), (0, "Pay rent\n", ""))
+
+    def test_last_done_item(self):
+        self.write_items([{"text": "Ship it", "done": True, "high": False}])
+        self.assertEqual(self.run_main("last"), (0, "Ship it\n", ""))
+
+    def test_last_missing_store(self):
+        self.assertEqual(self.run_main("last"), (0, "No todos.\n", ""))
+
+    def test_last_empty_list(self):
+        self.write_items([])
+        self.assertEqual(self.run_main("last"), (0, "No todos.\n", ""))
+
+    def test_last_does_not_modify_store(self):
+        self.run_main("add", "a")
+        self.run_main("add", "b")
+        with open("todo.json") as f:
+            before = f.read()
+        self.run_main("last")
+        with open("todo.json") as f:
+            self.assertEqual(f.read(), before)
+        self.assertEqual(self.run_main("count"), (0, "2\n", ""))
+
+    def test_last_extra_argument_is_usage_error(self):
+        self.run_main("add", "a")
+        code, out, err = self.run_main("last", "extra")
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("usage:"))
+
+    def test_usage_lists_last(self):
+        code, out, err = self.run_main("bogus")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("last", err)
+
     def test_add_list_and_unknown_command(self):
         self.assertEqual(self.run_main("add", "x"), (0, "added 1. x\n", ""))
         self.assertEqual(self.run_main("list"), (0, "1. [ ] x\n", ""))
