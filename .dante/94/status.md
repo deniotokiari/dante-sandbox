@@ -4,7 +4,7 @@ pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
 stage: planning
-roles_done: []
+roles_done: [po]
 skipped: []
 pr:
 automerge: off
