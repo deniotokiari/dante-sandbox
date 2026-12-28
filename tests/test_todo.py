@@ -145,7 +145,7 @@ class TodoTest(unittest.TestCase):
 
     def test_add_blank_text_rejected(self):
         for argv in (("add", "   "), ("add", ""), ("add", " ", "\t")):
-            self.assertEqual(self.run_main(*argv), (2, "", "error: item text is empty\n"))
+            self.assertEqual(self.run_main(*argv), (2, "", "error: the todo text is empty\n"))
         self.assertFalse(os.path.exists("todo.json"))
 
     def test_add_trims_surrounding_whitespace(self):
@@ -172,7 +172,7 @@ class TodoTest(unittest.TestCase):
         self.write_items([])
         before = open("todo.json", "rb").read()
         for argv in (("add", "--high"), ("add", "--high", "   ")):
-            self.assertEqual(self.run_main(*argv), (2, "", "error: item text is empty\n"))
+            self.assertEqual(self.run_main(*argv), (2, "", "error: the todo text is empty\n"))
         self.assertEqual(open("todo.json", "rb").read(), before)
 
     def test_add_high_only_first_argument(self):
