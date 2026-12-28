@@ -8,7 +8,7 @@ roles_done: [dev, qa, reviewer]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr: 98
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-28T08:53:17Z 6528036994
 parent:
