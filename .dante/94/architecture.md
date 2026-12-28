@@ -1,0 +1,1 @@
+No architectural change: follows the exact-argv `count` dispatch in `todo.py` `main` (add `argv == ["last"]` printing `load()[-1]["text"]`, or `No todos.` when `load()` is empty; append `| last` to the usage line). No new dependency, no data-model or public-API-format change.

@@ -3,8 +3,8 @@ dante_version: 0.4.0
 pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
-stage: planning
-roles_done: [po, ba, uiux]
+stage: awaiting-approval
+roles_done: [po, ba, uiux, sa]
 skipped:
   - stitch: no GUI screens
 pr:
