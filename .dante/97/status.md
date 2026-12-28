@@ -4,11 +4,11 @@ pipeline: quick-fix
 reason: one error-message wording change with its test
 chore_kind:
 stage: building
-roles_done: [dev]
+roles_done: [dev, qa]
 skipped: [po, ba, uiux, sa: quick-fix]
 pr: 98
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-28T08:50:35Z 8144805853
 parent:
