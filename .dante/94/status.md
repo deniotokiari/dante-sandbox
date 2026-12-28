@@ -3,7 +3,7 @@ dante_version: 0.4.0
 pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
-stage: awaiting-approval
+stage: building
 roles_done: [po, ba, uiux, sa]
 skipped:
   - stitch: no GUI screens
@@ -11,13 +11,14 @@ pr:
 automerge: off
 qa_round: 0
 review_round: 0
-last_handled_at:
+last_handled_at: 2026-12-28T08:43:47Z 8144643460
 parent:
 slice:
 children:
 split:
 runs:
   - 2026-12-28 plan
+  - 2026-12-28 build
 ---
 
 ## Questions
