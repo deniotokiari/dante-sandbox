@@ -56,7 +56,7 @@ def main(argv: list) -> int:
         high = argv[1] == "--high"
         text = " ".join(argv[2:] if high else argv[1:])
         if not text.strip():
-            print("error: the item text is empty", file=sys.stderr)
+            print("error: the todo text is empty", file=sys.stderr)
             return 2
         print(add(text, high))
         return 0
