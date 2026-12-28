@@ -4,7 +4,7 @@ pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
 stage: building
-roles_done: [po, ba, uiux, sa]
+roles_done: [po, ba, uiux, sa, dev]
 skipped:
   - stitch: no GUI screens
 pr:
