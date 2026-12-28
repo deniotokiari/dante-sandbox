@@ -24,4 +24,4 @@ runs: ["2026-12-28 plan", "2026-12-28 build", "2026-12-28 review round"]
 |---|---|---|---|---|---|
 
 ## Deviations
-- review: review_comment 5072023704: pending 5072023704
+- review: review_comment 5072023704: fixed in c255fc4
