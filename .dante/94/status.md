@@ -7,7 +7,7 @@ stage: building
 roles_done: [po, ba, uiux, sa, dev]
 skipped:
   - stitch: no GUI screens
-pr:
+pr: 95
 automerge: off
 qa_round: 0
 review_round: 0
