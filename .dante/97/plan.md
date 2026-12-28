@@ -28,7 +28,7 @@
 
 ## Tasks
 
-- [ ] T-1 Change the empty-text message and its tests | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 todo.py add ""` prints `error: the item text is empty` to stderr with exit 2, and `python3 -m unittest discover -s tests` passes
+- [x] T-1 Change the empty-text message and its tests | owner: dev | files: todo.py, tests/test_todo.py, README.md | tests: tests/test_todo.py | covers: AC-1, AC-2 | done when: `python3 todo.py add ""` prints `error: the item text is empty` to stderr with exit 2, and `python3 -m unittest discover -s tests` passes
 
 ## Redactions and hidden text
 
