@@ -41,12 +41,11 @@ jobs:
          (github.event.pull_request.merged || github.event.action == 'synchronize') &&
          startsWith(github.event.pull_request.head.ref, 'dante/') &&
          github.event.pull_request.head.repo.full_name == github.repository))
-    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@6b5e1450a0e4f058bdc38d77de53fddfcb6fbe74 # canary: review-fixes
+    uses: deniotokiari/dante-ai/.github/workflows/dante-run.yml@e2313e1a5a9f81b36f9a25498caaff8eff4a17a4 # canary: review-fixes
     with:
       caller_version: 1
-      max_runs_per_issue: 1
       # Auto-merge (design 5.12), off by default. Only people who can merge workflow changes can turn it on.
-      automerge: "on"
+      # automerge: "on"
       # automerge_pipelines: quick-fix,feature,product,chore   # release never auto-merges
       # automerge_deny: ""          # extra high-risk path globs, comma-separated
       # automerge_risk_terms: ""    # extra high-risk terms, comma-separated
