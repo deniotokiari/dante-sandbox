@@ -72,7 +72,11 @@ def main(argv: list) -> int:
     if argv == ["count"]:
         print(len(load()))
         return 0
-    print("usage: todo.py add [--high] <text> | list | export <file> | clear | count", file=sys.stderr)
+    if argv == ["last"]:
+        items = load()
+        print(items[-1]["text"] if items else "No todos.")
+        return 0
+    print("usage: todo.py add [--high] <text> | list | export <file> | clear | count | last", file=sys.stderr)
     return 2
 
 
