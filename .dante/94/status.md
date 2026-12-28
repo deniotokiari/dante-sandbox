@@ -4,12 +4,12 @@ pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
 stage: building
-roles_done: [po, ba, uiux, sa, dev]
+roles_done: [po, ba, uiux, sa, dev, qa]
 skipped:
   - stitch: no GUI screens
 pr: 95
 automerge: off
-qa_round: 0
+qa_round: 1
 review_round: 0
 last_handled_at: 2026-12-28T08:43:47Z 8144643460
 parent:
