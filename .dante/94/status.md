@@ -4,8 +4,9 @@ pipeline: feature
 reason: new CLI command (`last`) in an existing product
 chore_kind:
 stage: planning
-roles_done: [po, ba]
-skipped: []
+roles_done: [po, ba, uiux]
+skipped:
+  - stitch: no GUI screens
 pr:
 automerge: off
 qa_round: 0
